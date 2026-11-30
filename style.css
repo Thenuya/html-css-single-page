@@ -1155,3 +1155,31 @@
   .approved-hero .approved-art { max-height: none; }
   .approved-shop .approved-art { max-width: 520px; }
 }
+
+
+/* Single-page anchor navigation; no JavaScript required. */
+html { scroll-behavior: smooth; }
+#home, #shop, #collections, #journal, #journal-article, #studio, #about, #contact {
+  scroll-margin-top: 16px;
+}
+.nav-links a:focus-visible, .brand:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+/* Highlight the selected fragment (Home is the default before navigation). */
+.site-wrapper:not(:has(:target)) .nav-links a[href="#home"],
+.site-wrapper:has(#home:target) .nav-links a[href="#home"],
+.site-wrapper:has(#shop:target) .nav-links a[href="#shop"],
+.site-wrapper:has(#collections:target) .nav-links a[href="#collections"],
+.site-wrapper:has(#journal:target, #journal-article:target) .nav-links a[href="#journal"],
+.site-wrapper:has(#studio:target) .nav-links a[href="#studio"],
+.site-wrapper:has(#about:target) .nav-links a[href="#about"],
+.site-wrapper:has(#contact:target) .nav-links a[href="#contact"] {
+  color: var(--text-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-underline-offset: 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
