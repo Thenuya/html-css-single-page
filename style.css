@@ -1094,3 +1094,64 @@
       }
       .footer { flex-direction: column; gap: 12px; text-align: center; }
     }
+
+/* Approved raster artwork — keep original proportions and section alignment. */
+.approved-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+.hero-split:has(.approved-hero) { background: #eee8df; }
+.hero-right.approved-hero {
+  background: #eee8df;
+  align-items: flex-end;
+  min-width: 0;
+}
+.approved-hero .approved-art {
+  max-height: 410px;
+  object-fit: contain;
+  object-position: right bottom;
+}
+.approved-image-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  min-height: 0;
+}
+.approved-image-grid .approved-grid-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  min-width: 0;
+  aspect-ratio: 1.26;
+  overflow: hidden;
+}
+.approved-grid-card .approved-art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.approved-image-grid .approved-slices { background: #e8eef5; }
+.approved-image-grid .approved-rituals { background: #edf2fa; }
+.approved-image-grid .approved-candy { background: #f98e30; }
+.product-showcase.approved-showcase {
+  display: block;
+  padding: 0;
+  width: 100%;
+  background: #e9ebec;
+}
+.approved-showcase .approved-art { width: 100%; height: auto; }
+.editorial-shop-look.approved-shop {
+  padding: 0;
+  min-width: 0;
+  background: #eaf0f8;
+}
+.approved-shop .approved-art { object-fit: contain; }
+@media (max-width: 920px) {
+  .approved-image-grid { grid-template-columns: 1fr; }
+  .approved-image-grid .approved-grid-card { aspect-ratio: auto; }
+  .approved-grid-card .approved-art { height: auto; max-height: 420px; }
+  .approved-hero .approved-art { max-height: none; }
+  .approved-shop .approved-art { max-width: 520px; }
+}
