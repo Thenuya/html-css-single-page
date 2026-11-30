@@ -1183,3 +1183,12 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Section dividers: one consistent 10px white band between page blocks. */
+.site-wrapper {
+  --section-gap: 10px;
+  background-color: #fff;
+}
+.site-wrapper > :is(header, section, footer) + :is(header, section, footer) {
+  margin-top: var(--section-gap);
+}
